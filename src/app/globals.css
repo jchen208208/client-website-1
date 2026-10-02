@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1f5a32;
+  --color-brand-dark: #153f23;
+  --color-ball: #d9f04a;
+  --color-ink: #1c1c1c;
+  --color-muted: #5f6460;
+  --color-paper: #f7f7f3;
+  --color-line: #dedfd8;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-montserrat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Offset anchor jumps so section headings aren't hidden under the fixed header */
+section[id] {
+  scroll-margin-top: 5rem;
+}
