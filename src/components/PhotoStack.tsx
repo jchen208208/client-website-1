@@ -48,9 +48,9 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-md px-9 sm:max-w-lg sm:px-11 lg:mr-0 lg:max-w-[36rem]">
-      {/* Polaroid proportions: square photo, thin borders, deep bottom strip (card is ~1.17× taller than wide) */}
-      <div className="relative aspect-[100/117]">
+    <div className="relative mx-auto w-full max-w-md px-9 sm:max-w-xl sm:px-11 lg:mr-0 lg:max-w-[34rem]">
+      {/* Polaroid proportions: 3:4 portrait photo, thin borders, deep bottom strip (card is 1.47× taller than wide) */}
+      <div className="relative aspect-[100/147]">
         {photos.map((photo, i) => {
           const s = slotFor(i);
           const tossing = toss?.card === i;
@@ -72,13 +72,13 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
               }
               onAnimationEnd={tossing ? () => setToss(null) : undefined}
             >
-              <div className="relative aspect-square w-full overflow-hidden bg-[linear-gradient(160deg,#28503a,#10241a)]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[linear-gradient(160deg,#28503a,#10241a)]">
                 {photo.src ? (
                   <Image
                     src={photo.src}
                     alt={photo.alt ?? photo.label}
                     fill
-                    sizes="(min-width: 1024px) 490px, (min-width: 640px) 420px, 80vw"
+                    sizes="(min-width: 1024px) 460px, (min-width: 640px) 490px, 80vw"
                     className="object-cover"
                   />
                 ) : (

@@ -7,8 +7,8 @@
   --color-ball: #d9f04a;
   --color-ink: #1a1a1a;
 
-  --font-sans: var(--font-sport-break);
-  --font-display: var(--font-sport-break);
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-archivo);
 }
 
 :root {
@@ -32,6 +32,8 @@ body {
   color: var(--color-ink);
   background-color: var(--color-court);
   background-image: var(--grain);
+  /* Archivo Expanded: the widest setting of Archivo's width axis */
+  font-stretch: 125%;
 }
 
 /* Tennis-ball cursor (32px, hotspot at the centre). Text fields keep the I-beam so
@@ -144,6 +146,13 @@ summary,
     transition: none;
     animation: none !important;
   }
+}
+
+/* Pulls a block up so the top of its first line's capitals sits on the block's top edge,
+   instead of the empty space above the glyphs. Uses Archivo's metrics (ascent 0.878em,
+   descent 0.21em, cap height 0.686em): half-leading plus the gap between ascent and cap height. */
+@utility trim-cap-top {
+  margin-top: calc((1lh - 1.088em) / -2 - 0.192em);
 }
 
 /* Form fields share the glass look (inputs can't take ::before) */

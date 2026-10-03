@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-// Site-wide font. The free version is licensed for personal use only —
-// buy a commercial licence (onedsgn.com/product/sport-break-variable) before launch.
-const sportBreak = localFont({
-  src: "../fonts/sport-break.otf",
-  variable: "--font-sport-break",
+// Site-wide font: Archivo (SIL Open Font License, free for commercial use), used at its
+// widest setting — "Archivo Expanded" (font-stretch: 125% on body in globals.css)
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sportBreak.variable} h-full antialiased`}>
+    <html lang="en" className={`${archivo.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
   );

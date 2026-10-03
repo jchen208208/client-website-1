@@ -50,11 +50,13 @@ export const highlights = [
   },
 ];
 
-// TODO: swap the placeholders for Luke's photos — add `src` (e.g. "/images/trophy.jpg") and `alt`
+// TODO: swap the placeholders for Luke's photos — add `src` (e.g. "/images/trophy.jpg") and `alt`.
+// The polaroids are 3:4 portrait; other shapes get centre-cropped.
 export const aboutPhotos: { label: string; src?: string; alt?: string }[] = [
   { label: "Portrait / action photo" },
   { label: "Trophy / award photo" },
   { label: "Team BC photo" },
+  { label: "Fourth photo" },
 ];
 
 export const singleSession = {

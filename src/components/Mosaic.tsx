@@ -3,7 +3,9 @@
 // so the same component gives shades of green on the run-off and shades of blue on the court.
 // Seeded, so server and client render identical shapes.
 
-const TINTS = [
+type Tint = { fill: string; opacity: number } | null;
+
+const TINTS: Tint[] = [
   { fill: "#000", opacity: 0.1 },
   { fill: "#fff", opacity: 0.05 },
   { fill: "#000", opacity: 0.2 },
@@ -29,17 +31,8 @@ export function hashSeed(text: string) {
 
 type Pt = [number, number];
 
-export default function Mosaic({
-  cols,
-  rows,
-  seed,
-  className = "",
-}: {
-  cols: number;
-  rows: number;
-  seed: number;
-  className?: string;
-}) {
+// Shapes in a 100×100 box (stretched to fit whatever they cover)
+function mosaicShapes(cols: number, rows: number, seed: number, tints: Tint[]) {
   const rand = seededRandom(seed);
 
   // Outer border vertices only slide along the border, so the overall shape stays a rectangle
@@ -63,12 +56,12 @@ export default function Mosaic({
   let last = -1;
   const pick = (avoid: number[]) => {
     let t: number;
-    do t = Math.floor(rand() * TINTS.length);
+    do t = Math.floor(rand() * tints.length);
     while (avoid.includes(t));
     return t;
   };
 
-  const shapes: { points: string; tint: (typeof TINTS)[number] }[] = [];
+  const shapes: { points: string; tint: Tint }[] = [];
   const fmt = (pts: Pt[]) => pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
 
   for (let r = 0; r < rows; r++) {
@@ -81,18 +74,33 @@ export default function Mosaic({
           : [[tl, tr, br], [tl, br, bl]];
         const t1 = pick([last, above[c]]);
         const t2 = pick([t1]);
-        shapes.push({ points: fmt(a), tint: TINTS[t1] }, { points: fmt(b), tint: TINTS[t2] });
+        shapes.push({ points: fmt(a), tint: tints[t1] }, { points: fmt(b), tint: tints[t2] });
         above[c] = t2;
         last = t2;
       } else {
         const t = pick([last, above[c]]);
-        shapes.push({ points: fmt([tl, tr, br, bl]), tint: TINTS[t] });
+        shapes.push({ points: fmt([tl, tr, br, bl]), tint: tints[t] });
         above[c] = t;
         last = t;
       }
     }
   }
 
+  return shapes;
+}
+
+export default function Mosaic({
+  cols,
+  rows,
+  seed,
+  className = "",
+}: {
+  cols: number;
+  rows: number;
+  seed: number;
+  className?: string;
+}) {
+  const shapes = mosaicShapes(cols, rows, seed, TINTS);
   return (
     <svg
       aria-hidden
@@ -105,4 +113,24 @@ export default function Mosaic({
       )}
     </svg>
   );
+}
+
+// White with tennis-ball shards (--color-ball at varying strengths), for filling text (background-clip: text)
+const BALL: Tint[] = [
+  { fill: "#d9f04a", opacity: 1 },
+  { fill: "#d9f04a", opacity: 0.35 },
+  { fill: "#d9f04a", opacity: 0.7 },
+  { fill: "#d9f04a", opacity: 0.15 },
+  null, // pure white
+];
+
+// The same mosaic as a CSS background-image value (stretched with background-size: 100% 100%)
+export function ballMosaicImage(cols: number, rows: number, seed: number) {
+  const polygons = mosaicShapes(cols, rows, seed, BALL)
+    .map((s) =>
+      s.tint ? `<polygon points='${s.points}' fill='${s.tint.fill}' fill-opacity='${s.tint.opacity}'/>` : "",
+    )
+    .join("");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect width='100' height='100' fill='#fff'/>${polygons}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }

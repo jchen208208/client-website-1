@@ -1,5 +1,6 @@
 import PillLink from "@/components/PillLink";
 import SectionHeading from "@/components/SectionHeading";
+import { LabelBall } from "@/components/TennisBall";
 import { singleSession } from "@/lib/site";
 
 // Sits in the service boxes: two columns either side of the centre service line.
@@ -29,7 +30,7 @@ export default function Rates() {
         {singleSession.features.map((f) => (
           <li key={f.title} className="glass rounded-2xl p-5 leading-relaxed">
             <span className="flex items-center gap-2 font-semibold">
-              <span aria-hidden className="size-2 rounded-full bg-ball" />
+              <LabelBall />
               {f.title}
             </span>
             <span className="mt-1 block">{f.body}</span>
