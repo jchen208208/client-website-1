@@ -88,6 +88,59 @@ summary,
   }
 }
 
+/* Photo stack (About): the front photo swings out sideways while still on top,
+   drops behind the pile halfway, then settles into its new slot (--slot, set per card). */
+@keyframes toss-left {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg) scale(1);
+    z-index: 40;
+  }
+  45% {
+    transform: translate(-80%, -3%) rotate(-14deg) scale(0.95);
+    z-index: 40;
+  }
+  55% {
+    z-index: 20;
+  }
+  100% {
+    transform: var(--slot);
+    z-index: 20;
+  }
+}
+
+@keyframes toss-right {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg) scale(1);
+    z-index: 40;
+  }
+  45% {
+    transform: translate(80%, -3%) rotate(14deg) scale(0.95);
+    z-index: 40;
+  }
+  55% {
+    z-index: 20;
+  }
+  100% {
+    transform: var(--slot);
+    z-index: 20;
+  }
+}
+
+/* On desktop the About photo stack extends past the singles line into the alley:
+   12% of the court width (court = viewport minus gutters, capped at 90rem) */
+@media (min-width: 64rem) {
+  .stack-breakout {
+    margin-right: calc(min(100vw - 1.5rem, 90rem) * -0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-card {
+    transition: none;
+    animation: none !important;
+  }
+}
+
 /* Form fields share the glass look (inputs can't take ::before) */
 @utility glass-field {
   background: rgb(255 255 255 / 0.08);

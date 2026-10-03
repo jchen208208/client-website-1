@@ -1,5 +1,5 @@
-import Placeholder from "@/components/Placeholder";
-import { highlights, quickFacts } from "@/lib/site";
+import PhotoStack from "@/components/PhotoStack";
+import { aboutPhotos, highlights, quickFacts } from "@/lib/site";
 
 export default function About() {
   return (
@@ -8,44 +8,46 @@ export default function About() {
         Meet Luke
       </h2>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+      <div className="mt-10 grid gap-14 lg:grid-cols-2 lg:gap-12">
         <div>
-          <p className="glass rounded-3xl p-6 text-lg leading-relaxed sm:p-7">
+          <p className="glass rounded-3xl p-7 text-lg leading-[1.8] sm:p-8">
             I am an active collegiate player (~10.6 UTR) with over three years of experience
             coaching at local clubs and running high-performance hitting sessions. Working with
             players of all ages and skill levels, I focus on delivering heavy baseline pace,
             match-speed intensity, and targeted tactical feedback.
           </p>
 
-          <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+          {/* One per row: three across was too cramped in this wide typeface */}
+          <dl className="mt-8 grid gap-5">
             {quickFacts.map((fact) => (
-              <div key={fact.label} className="glass rounded-2xl p-4">
-                <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em]">
-                  <span aria-hidden className="size-2 rounded-full bg-ball" />
+              <div key={fact.label} className="glass rounded-2xl px-6 py-5">
+                <dt className="flex items-center gap-2.5 text-base font-semibold uppercase tracking-[0.14em]">
+                  <span aria-hidden className="size-2.5 rounded-full bg-ball" />
                   {fact.label}
                 </dt>
-                <dd className="mt-1.5 text-sm">{fact.value}</dd>
+                <dd className="mt-2 text-base leading-relaxed">{fact.value}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        {/* TODO: accomplishment photos from Luke */}
-        <div className="grid grid-cols-2 gap-3 self-start">
-          <Placeholder label="Portrait / action photo" className="col-span-2 aspect-[4/3]" />
-          <Placeholder label="Trophy / award photo" className="aspect-square" />
-          <Placeholder label="Team BC photo" className="aspect-square" />
+        {/* Top-aligned with the bio card; on desktop it breaks out past the singles line (see .stack-breakout) */}
+        <div className="stack-breakout self-start">
+          <PhotoStack photos={aboutPhotos} />
         </div>
       </div>
 
-      <h3 className="mt-16 font-display text-xl font-bold uppercase">
+      <h3 className="mt-24 font-display text-2xl font-bold uppercase sm:text-3xl">
         Selected Career Highlights
       </h3>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         {highlights.map((group) => (
-          <div key={group.category} className="glass rounded-2xl p-5">
-            <p className="font-semibold">{group.category}</p>
-            <ul className="mt-2 space-y-1 text-sm">
+          <div key={group.category} className="glass rounded-2xl p-6 sm:p-7">
+            <p className="flex items-center gap-2.5 text-lg font-semibold">
+              <span aria-hidden className="size-2.5 rounded-full bg-ball" />
+              {group.category}
+            </p>
+            <ul className="mt-4 space-y-2.5 text-base leading-relaxed">
               {group.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}

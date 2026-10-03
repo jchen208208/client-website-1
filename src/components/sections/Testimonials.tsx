@@ -1,5 +1,3 @@
-import SectionHeading from "@/components/SectionHeading";
-
 // TODO: real testimonials from Luke's clients
 const testimonials = [
   { quote: "Client testimonial goes here.", name: "Client name", detail: "Junior player" },
@@ -10,7 +8,9 @@ const testimonials = [
 export default function Testimonials() {
   return (
     <>
-      <SectionHeading eyebrow="Client Testimonials" title="What Players Say" />
+      <h2 className="font-display text-3xl font-bold uppercase leading-none sm:text-5xl">
+        Client Testimonials
+      </h2>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {testimonials.map((t, i) => (
           <figure key={i} className="glass flex flex-col rounded-3xl p-6">
