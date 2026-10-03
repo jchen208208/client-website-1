@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 
-type Photo = { label: string; src?: string; alt?: string };
+type Photo = { label: string; src?: string | StaticImageData; alt?: string };
 
 const TOSS_MS = 700;
 
@@ -60,7 +60,7 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
               aria-hidden={i !== front}
               // will-change keeps each card on its own GPU layer, so it isn't re-rasterised
               // (and briefly jagged) when an animation ends
-              className="photo-card absolute inset-0 bg-[#fbfbf8] px-[5%] pt-[5%] shadow-[0_20px_40px_-16px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform backface-hidden"
+              className="photo-card absolute inset-0 flex flex-col bg-[#fbfbf8] px-[5%] pt-[5%] shadow-[0_20px_40px_-16px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform backface-hidden"
               style={
                 {
                   "--slot": s.transform,
@@ -82,11 +82,17 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
                     className="object-cover"
                   />
                 ) : (
-                  <figcaption className="flex size-full items-center justify-center p-6 text-center text-white/80">
+                  <div className="flex size-full items-center justify-center p-6 text-center text-white/80">
                     {photo.label}
-                  </figcaption>
+                  </div>
                 )}
               </div>
+              {/* Caption on the polaroid's deep bottom strip */}
+              {photo.src && (
+                <figcaption className="flex flex-1 items-center justify-center text-sm text-neutral-700 sm:text-base">
+                  {photo.label}
+                </figcaption>
+              )}
             </figure>
           );
         })}

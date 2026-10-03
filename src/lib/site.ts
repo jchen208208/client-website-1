@@ -1,3 +1,9 @@
+import type { StaticImageData } from "next/image";
+import img2 from "../../assets/img2.jpeg";
+import img3 from "../../assets/img3.jpeg";
+import img4 from "../../assets/img4.jpeg";
+import img5 from "../../assets/img5.jpeg";
+
 export const site = {
   name: "Hit with Luke",
   instagram: "https://instagram.com/", // TODO: Luke's handle
@@ -50,13 +56,14 @@ export const highlights = [
   },
 ];
 
-// TODO: swap the placeholders for Luke's photos — add `src` (e.g. "/images/trophy.jpg") and `alt`.
-// The polaroids are 3:4 portrait; other shapes get centre-cropped.
-export const aboutPhotos: { label: string; src?: string; alt?: string }[] = [
-  { label: "Portrait / action photo" },
-  { label: "Trophy / award photo" },
-  { label: "Team BC photo" },
-  { label: "Fourth photo" },
+// The polaroids are 3:4 portrait; other shapes get centre-cropped. The label is the
+// caption on the polaroid's bottom strip.
+// TODO: real captions and `alt` text for Luke's photos (labels are the file names for now).
+export const aboutPhotos: { label: string; src?: string | StaticImageData; alt?: string }[] = [
+  { label: "img2", src: img2 },
+  { label: "img3", src: img3 },
+  { label: "img4", src: img4 },
+  { label: "img5", src: img5 },
 ];
 
 export const singleSession = {
