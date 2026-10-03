@@ -1,39 +1,36 @@
+import PillLink from "@/components/PillLink";
 import SectionHeading from "@/components/SectionHeading";
 import { singleSession } from "@/lib/site";
 
-// Layout follows the "Tennis with Aidan" pricing card Luke referenced.
+// Sits in the service boxes: two columns either side of the centre service line.
+// Content follows the "Tennis with Aidan" pricing card Luke referenced.
 export default function Rates() {
   return (
-    <section id="rates" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading eyebrow="Session Rates" title="Hitting Sessions" className="text-center" />
-
-        <div className="mt-12 grid gap-10 rounded-2xl border-2 border-ink bg-white p-6 sm:p-10 md:grid-cols-[1fr_auto]">
-          <div>
-            <h3 className="font-display text-2xl font-bold sm:text-3xl">{singleSession.title}</h3>
-            <ul className="mt-6 space-y-5">
-              {singleSession.features.map((f) => (
-                <li key={f.title} className="leading-relaxed text-muted">
-                  <span className="font-semibold text-ink">{f.title}:</span> {f.body}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col items-start gap-6 md:items-end">
-            <p className="font-display text-5xl font-extrabold sm:text-6xl">
-              ${singleSession.price}
-              <span className="text-2xl font-bold text-muted">/hr</span>
-            </p>
-            <a
-              href="#book"
-              className="border-2 border-ink bg-white px-7 py-3 text-sm font-bold uppercase tracking-[0.2em] shadow-[5px_5px_0_0_var(--color-ink)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--color-ink)]"
-            >
-              Book a Hit
-            </a>
-          </div>
+    <div className="grid gap-10 lg:grid-cols-2 lg:gap-24">
+      <div>
+        <SectionHeading eyebrow="Session Rates" title="Hitting Sessions" />
+        <h3 className="mt-8 font-display text-2xl font-bold uppercase tracking-tight">
+          {singleSession.title}
+        </h3>
+        <p className="mt-2 font-display text-7xl font-bold tracking-tight">
+          ${singleSession.price}
+          <span className="text-2xl font-semibold">/hr</span>
+        </p>
+        <div className="mt-6">
+          <PillLink href="#book" variant="light">
+            Book a Hit
+          </PillLink>
         </div>
       </div>
-    </section>
+
+      <ul className="space-y-6 lg:pt-10">
+        {singleSession.features.map((f) => (
+          <li key={f.title} className="border-l-[3px] border-ball pl-4 leading-relaxed">
+            <span className="block font-semibold">{f.title}</span>
+            {f.body}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

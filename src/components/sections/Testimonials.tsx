@@ -9,21 +9,19 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading eyebrow="Client Testimonials" title="What Players Say" />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <figure key={i} className="flex flex-col rounded-2xl border border-line bg-white p-6">
-              <blockquote className="flex-1 text-lg leading-relaxed">“{t.quote}”</blockquote>
-              <figcaption className="mt-6 text-sm">
-                <span className="font-semibold">{t.name}</span>
-                <span className="text-muted"> · {t.detail}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+    <>
+      <SectionHeading eyebrow="Client Testimonials" title="What Players Say" />
+      <div className="mt-10 grid gap-10 md:grid-cols-3">
+        {testimonials.map((t, i) => (
+          <figure key={i} className="flex flex-col">
+            <span aria-hidden className="font-display text-6xl leading-none text-ball">“</span>
+            <blockquote className="mt-2 flex-1 text-xl leading-relaxed">{t.quote}</blockquote>
+            <figcaption className="mt-6 border-t-2 border-white/40 pt-3 text-sm">
+              <span className="font-semibold">{t.name}</span> · {t.detail}
+            </figcaption>
+          </figure>
+        ))}
       </div>
-    </section>
+    </>
   );
 }

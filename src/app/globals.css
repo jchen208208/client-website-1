@@ -1,16 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #1f5a32;
-  --color-brand-dark: #153f23;
+  --color-court: #1c8448;
+  --color-court-dark: #0b4a25;
+  --color-navy: #0b2d72;
   --color-ball: #d9f04a;
-  --color-ink: #1c1c1c;
-  --color-muted: #5f6460;
-  --color-paper: #f7f7f3;
-  --color-line: #dedfd8;
+  --color-ink: #1a1a1a;
+  --color-muted: #63666a;
+  --color-mist: #f3f4f1;
+  --color-line: #e3e5e0;
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-montserrat);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-inter-tight);
+}
+
+:root {
+  /* Court line thickness */
+  --court-line: 3px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --court-line: 4px;
+  }
 }
 
 html {
@@ -18,11 +30,8 @@ html {
 }
 
 body {
-  background: var(--color-paper);
   color: var(--color-ink);
-}
-
-/* Offset anchor jumps so section headings aren't hidden under the fixed header */
-section[id] {
-  scroll-margin-top: 5rem;
+  background-color: var(--color-court);
+  /* Faint grain so the court reads as a playing surface rather than flat fill */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

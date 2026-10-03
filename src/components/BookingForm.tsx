@@ -6,14 +6,14 @@ import { submitBooking, type BookingState } from "@/app/actions";
 const initialState: BookingState = { status: "idle" };
 
 const inputClass =
-  "w-full rounded-lg border border-white/20 bg-white/95 px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ball";
+  "w-full rounded-xl border-2 border-white/60 bg-black/10 px-4 py-3 text-white placeholder:text-white/85 focus:border-ball focus:outline-none";
 
 export default function BookingForm() {
   const [state, formAction, pending] = useActionState(submitBooking, initialState);
 
   if (state.status === "success") {
     return (
-      <div className="rounded-2xl bg-white/10 p-8 text-center text-lg" role="status">
+      <div className="rounded-2xl border-2 border-ball p-8 text-center text-lg" role="status">
         {state.message}
       </div>
     );
@@ -46,13 +46,13 @@ export default function BookingForm() {
       </div>
 
       {state.status === "error" && (
-        <p className="text-ball md:col-span-2" role="alert">{state.message}</p>
+        <p className="font-semibold text-ball md:col-span-2" role="alert">{state.message}</p>
       )}
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-ball px-6 py-3.5 font-semibold text-ink transition hover:brightness-95 disabled:opacity-60 md:col-span-2"
+        className="rounded-full bg-navy px-6 py-3.5 font-medium text-white transition hover:brightness-125 disabled:opacity-60 md:col-span-2"
       >
         {pending ? "Sending…" : "Send Request"}
       </button>
