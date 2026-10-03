@@ -1,24 +1,29 @@
 import Placeholder from "@/components/Placeholder";
-import SectionHeading from "@/components/SectionHeading";
 import { highlights, quickFacts } from "@/lib/site";
 
 export default function About() {
   return (
     <>
-      <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+      <h2 className="font-display text-5xl font-bold uppercase leading-none sm:text-7xl lg:text-8xl">
+        Meet Luke
+      </h2>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
-          <SectionHeading eyebrow="About Me" title="Meet Luke" />
-          <p className="mt-6 text-lg leading-relaxed">
+          <p className="glass rounded-3xl p-6 text-lg leading-relaxed sm:p-7">
             I am an active collegiate player (~10.6 UTR) with over three years of experience
             coaching at local clubs and running high-performance hitting sessions. Working with
             players of all ages and skill levels, I focus on delivering heavy baseline pace,
             match-speed intensity, and targeted tactical feedback.
           </p>
 
-          <dl className="mt-10 grid gap-6 sm:grid-cols-3">
+          <dl className="mt-4 grid gap-4 sm:grid-cols-3">
             {quickFacts.map((fact) => (
-              <div key={fact.label} className="border-t-2 border-ball pt-3">
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em]">{fact.label}</dt>
+              <div key={fact.label} className="glass rounded-2xl p-4">
+                <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em]">
+                  <span aria-hidden className="size-2 rounded-full bg-ball" />
+                  {fact.label}
+                </dt>
                 <dd className="mt-1.5 text-sm">{fact.value}</dd>
               </div>
             ))}
@@ -33,14 +38,14 @@ export default function About() {
         </div>
       </div>
 
-      <h3 className="mt-16 font-display text-2xl font-bold uppercase tracking-tight">
+      <h3 className="mt-16 font-display text-xl font-bold uppercase">
         Selected Career Highlights
       </h3>
-      <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {highlights.map((group) => (
-          <div key={group.category} className="border-l-[3px] border-ball pl-4">
+          <div key={group.category} className="glass rounded-2xl p-5">
             <p className="font-semibold">{group.category}</p>
-            <ul className="mt-1.5 space-y-1 text-sm">
+            <ul className="mt-2 space-y-1 text-sm">
               {group.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}

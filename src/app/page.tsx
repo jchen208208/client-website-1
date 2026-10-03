@@ -15,10 +15,16 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1 overflow-x-clip">
-        <CourtZone id="top" wide className="pt-24 pb-20 lg:pb-28">
+        <CourtZone id="top" className="pt-24 pb-20 lg:pb-28" contentClassName="px-[4%] lg:px-[2%]">
           <Hero />
         </CourtZone>
-        <CourtZone id="about" sidelines top="baseline" bottom="service">
+        <CourtZone
+          id="about"
+          sidelines
+          top="baseline"
+          bottom="service"
+          className="scroll-mt-24 pt-8 pb-20 lg:pt-10 lg:pb-28"
+        >
           <About />
         </CourtZone>
         <CourtZone id="in-action" sidelines centerLine>

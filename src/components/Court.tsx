@@ -33,6 +33,8 @@ function CrossMarking({ kind, edge }: { kind: CrossLine; edge: "top" | "bottom" 
 function Sidelines() {
   return (
     <>
+      {/* Playing surface between the doubles sidelines */}
+      <div className="absolute inset-0 bg-court-in bg-(image:--grain)" />
       <div className={`${V_LINE} left-0`} />
       <div className={`${V_LINE} right-0`} />
       <div className={`${V_LINE} left-[8%] lg:left-[12.5%]`} />
@@ -47,8 +49,8 @@ export function CourtZone({
   centerLine = false,
   top,
   bottom,
-  wide = false,
   className = "py-20 lg:py-28",
+  contentClassName = "px-[11%] lg:px-[14.5%]",
   children,
 }: {
   id?: string;
@@ -56,9 +58,9 @@ export function CourtZone({
   centerLine?: boolean;
   top?: CrossLine;
   bottom?: CrossLine;
-  /** Let content span the full court width instead of staying inside the singles lines */
-  wide?: boolean;
   className?: string;
+  /** Horizontal inset of the content; the default keeps it inside the singles lines */
+  contentClassName?: string;
   children: ReactNode;
 }) {
   return (
@@ -69,10 +71,7 @@ export function CourtZone({
         {top && <CrossMarking kind={top} edge="top" />}
         {bottom && <CrossMarking kind={bottom} edge="bottom" />}
       </div>
-      {/* Content sits inside the singles lines */}
-      <div
-        className={`relative mx-auto w-[calc(100%-1.5rem)] max-w-[90rem] text-white ${wide ? "" : "px-[11%] lg:px-[14.5%]"}`}
-      >
+      <div className={`relative mx-auto w-[calc(100%-1.5rem)] max-w-[90rem] text-white ${contentClassName}`}>
         {children}
       </div>
     </section>

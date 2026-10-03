@@ -7,17 +7,19 @@ export default function InAction() {
     <>
       <div className="grid items-end gap-4 lg:grid-cols-2 lg:gap-24">
         <SectionHeading eyebrow="Luke in Action" title="Feel the Pace" />
-        <p className="text-lg">
+        <p className="glass rounded-3xl p-6 text-lg">
           Live rallies at college-level speed. This is the ball you&apos;ll be training against.
         </p>
       </div>
 
       {/* TODO: Luke's rally clip (self-hosted <video>) or an Instagram / TikTok / YouTube embed */}
-      <Placeholder
-        dark
-        label="Rally video or social embed goes here"
-        className="mt-10 aspect-video w-full shadow-[0_24px_60px_-24px_rgba(0,0,0,0.5)]"
-      />
+      <div className="glass mt-10 rounded-[2rem] p-2 sm:p-3">
+        <Placeholder
+          dark
+          label="Rally video or social embed goes here"
+          className="aspect-video w-full rounded-[1.5rem]"
+        />
+      </div>
     </>
   );
 }
