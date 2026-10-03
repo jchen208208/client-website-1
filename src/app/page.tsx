@@ -1,3 +1,4 @@
+import Backdrop from "@/components/Backdrop";
 import { CourtZone, Net } from "@/components/Court";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -12,9 +13,10 @@ import Testimonials from "@/components/sections/Testimonials";
 // run-off → back court → service boxes → net → service boxes → back court → run-off
 export default function Home() {
   return (
-    <>
+    <div className="relative flex flex-1 flex-col overflow-x-clip">
+      <Backdrop />
       <Header />
-      <main className="flex-1 overflow-x-clip">
+      <main className="flex-1">
         <CourtZone id="top" className="pt-24 pb-20 lg:pb-28" contentClassName="px-[4%] lg:px-[2%]">
           <Hero />
         </CourtZone>
@@ -23,7 +25,7 @@ export default function Home() {
           sidelines
           top="baseline"
           bottom="service"
-          className="scroll-mt-24 pt-8 pb-20 lg:pt-10 lg:pb-28"
+          className="scroll-mt-24 pt-12 pb-20 lg:pt-16 lg:pb-28"
         >
           <About />
         </CourtZone>
@@ -42,6 +44,6 @@ export default function Home() {
         </CourtZone>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

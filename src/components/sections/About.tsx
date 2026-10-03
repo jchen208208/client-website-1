@@ -4,7 +4,7 @@ import { highlights, quickFacts } from "@/lib/site";
 export default function About() {
   return (
     <>
-      <h2 className="font-display text-5xl font-bold uppercase leading-none sm:text-7xl lg:text-8xl">
+      <h2 className="origin-top-left skew-x-[10deg] font-display text-4xl font-bold uppercase leading-none sm:text-6xl lg:text-7xl">
         Meet Luke
       </h2>
 

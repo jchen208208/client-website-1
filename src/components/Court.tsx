@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Mosaic, { hashSeed } from "@/components/Mosaic";
 
 // The page background is one vertical tennis court. Each zone draws the
 // markings for its own slice, so lines stay aligned whatever the content height.
@@ -30,11 +31,14 @@ function CrossMarking({ kind, edge }: { kind: CrossLine; edge: "top" | "bottom" 
   );
 }
 
-function Sidelines() {
+function Sidelines({ seed, rows = 2 }: { seed: number; rows?: number }) {
   return (
     <>
-      {/* Playing surface between the doubles sidelines */}
-      <div className="absolute inset-0 bg-court-in bg-(image:--grain)" />
+      {/* Playing surface between the doubles sidelines, with its own mosaic of blue shades.
+          Each zone has its own pattern; zone edges are court lines or the net, so seams read as part of the court. */}
+      <div className="absolute inset-0 bg-court-in bg-(image:--grain)">
+        <Mosaic cols={3} rows={rows} seed={seed} />
+      </div>
       <div className={`${V_LINE} left-0`} />
       <div className={`${V_LINE} right-0`} />
       <div className={`${V_LINE} left-[8%] lg:left-[12.5%]`} />
@@ -66,12 +70,12 @@ export function CourtZone({
   return (
     <section id={id} className={`relative ${className}`}>
       <div aria-hidden className={`pointer-events-none ${COURT_BOX}`}>
-        {sidelines && <Sidelines />}
+        {sidelines && <Sidelines seed={hashSeed(id ?? "zone")} />}
         {centerLine && <div className={CENTER_LINE} />}
         {top && <CrossMarking kind={top} edge="top" />}
         {bottom && <CrossMarking kind={bottom} edge="bottom" />}
       </div>
-      <div className={`relative mx-auto w-[calc(100%-1.5rem)] max-w-[90rem] text-white ${contentClassName}`}>
+      <div className={`relative z-10 mx-auto w-[calc(100%-1.5rem)] max-w-[90rem] text-white ${contentClassName}`}>
         {children}
       </div>
     </section>
@@ -82,7 +86,7 @@ export function Net() {
   return (
     <div aria-hidden className="relative h-24 sm:h-32">
       <div className={COURT_BOX}>
-        <Sidelines />
+        <Sidelines seed={7} rows={1} />
         <div className={CENTER_LINE} />
         {/* Net runs past the doubles sidelines out to the posts */}
         <div className="absolute inset-x-[-0.5rem] top-1/2 h-4 -translate-y-1/2 sm:inset-x-[-4%] sm:h-5">
