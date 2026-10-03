@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 
 type Photo = { label: string; src?: string; alt?: string };
 
-const TOSS_MS = 650;
+const TOSS_MS = 700;
 
 // Every slot uses the same transform functions so transitions interpolate cleanly
 const slot = (x: number, y: number, rotate: number, scale: number) =>
@@ -19,7 +19,7 @@ const SLOTS = {
 };
 
 // A pile of photos: one in front, the next peeking out on the right and the previous on the left.
-// An arrow brings that side's photo forward, while the front one is tossed out the other way
+// A racket brings that side's photo forward, while the front one is tossed out the other way
 // and tucked in behind the pile (keyframes `toss-left` / `toss-right` in globals.css).
 export default function PhotoStack({ photos }: { photos: Photo[] }) {
   const [front, setFront] = useState(0);
@@ -31,10 +31,12 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
 
   const go = (step: 1 | -1) => {
     if (toss || n < 2) return; // let the current toss finish first
-    // Right arrow → the right-hand photo comes forward, so the front one exits left
+    // Right racket → the right-hand photo comes forward, so the front one exits left
     setToss({ card: front, dir: step === 1 ? "left" : "right" });
     setFront((front + step + n) % n);
-    timer.current = window.setTimeout(() => setToss(null), TOSS_MS);
+    // Normally cleared by onAnimationEnd; this backstop covers reduced motion (no animation runs)
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setToss(null), TOSS_MS + 200);
   };
 
   const slotFor = (i: number) => {
@@ -56,17 +58,19 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
             <figure
               key={photo.label}
               aria-hidden={i !== front}
-              className="photo-card absolute inset-0 bg-[#fbfbf8] px-[5%] pt-[5%] shadow-[0_20px_40px_-16px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              // will-change keeps each card on its own GPU layer, so it isn't re-rasterised
+              // (and briefly jagged) when an animation ends
+              className="photo-card absolute inset-0 bg-[#fbfbf8] px-[5%] pt-[5%] shadow-[0_20px_40px_-16px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform backface-hidden"
               style={
                 {
                   "--slot": s.transform,
                   transform: s.transform,
                   zIndex: s.z,
-                  animation: tossing
-                    ? `toss-${toss.dir} ${TOSS_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`
-                    : undefined,
+                  // Easing is set per keyframe in globals.css
+                  animation: tossing ? `toss-${toss.dir} ${TOSS_MS}ms` : undefined,
                 } as CSSProperties
               }
+              onAnimationEnd={tossing ? () => setToss(null) : undefined}
             >
               <div className="relative aspect-square w-full overflow-hidden bg-[linear-gradient(160deg,#28503a,#10241a)]">
                 {photo.src ? (
@@ -86,27 +90,35 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
             </figure>
           );
         })}
-      </div>
 
-      <div className="absolute inset-y-0 left-0 z-40 flex items-center">
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label="Previous photo"
-          className="glass grid size-11 place-items-center rounded-full transition hover:bg-white/15 sm:size-12"
-        >
-          <Chevron direction="left" />
-        </button>
-      </div>
-      <div className="absolute inset-y-0 right-0 z-40 flex items-center">
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label="Next photo"
-          className="glass grid size-11 place-items-center rounded-full transition hover:bg-white/15 sm:size-12"
-        >
-          <Chevron direction="right" />
-        </button>
+        {/* Rackets: head toward the pile, handle tip pointing outward. They overlap the
+            pile's edge a little and swing up on hover. */}
+        <div className="absolute inset-y-0 -left-20 z-50 flex items-center sm:-left-28 lg:-left-[8.25rem]">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous photo"
+            className="group rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ball"
+          >
+            <Racket
+              handle="left"
+              className="w-24 origin-left transition-transform duration-300 group-hover:-rotate-12 group-active:rotate-6 sm:w-32 lg:w-36"
+            />
+          </button>
+        </div>
+        <div className="absolute inset-y-0 -right-20 z-50 flex items-center sm:-right-28 lg:-right-[8.25rem]">
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next photo"
+            className="group rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ball"
+          >
+            <Racket
+              handle="right"
+              className="w-24 origin-right transition-transform duration-300 group-hover:rotate-12 group-active:-rotate-6 sm:w-32 lg:w-36"
+            />
+          </button>
+        </div>
       </div>
 
       <div aria-hidden className="mt-6 flex justify-center gap-2">
@@ -124,10 +136,55 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
   );
 }
 
-function Chevron({ direction }: { direction: "left" | "right" }) {
+const MAINS = [8, 13, 18, 23, 28, 33, 38, 43, 48, 53];
+const CROSSES = [10, 14.8, 19.6, 24.4, 29.2, 34, 38.8, 43.6];
+
+// Red racket drawn with its handle to the right; mirrored when the handle should point left.
+// The head takes about half the length, like a real racket.
+function Racket({ handle, className = "" }: { handle: "left" | "right"; className?: string }) {
+  const clipId = `racket-${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d={direction === "left" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+    <svg
+      viewBox="0 0 110 52"
+      aria-hidden
+      className={`block h-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)] ${className}`}
+    >
+      <defs>
+        <clipPath id={clipId}>
+          <ellipse cx="30" cy="26" rx="24.5" ry="18.5" />
+        </clipPath>
+      </defs>
+      <g transform={handle === "left" ? "matrix(-1 0 0 1 110 0)" : undefined}>
+        {/* String bed */}
+        <ellipse cx="30" cy="26" rx="24.5" ry="18.5" fill="#fff" fillOpacity="0.15" />
+        <g clipPath={`url(#${clipId})`} stroke="#fff" strokeOpacity="0.85" strokeWidth="0.9">
+          {MAINS.map((x) => (
+            <line key={`m${x}`} x1={x} y1="4" x2={x} y2="48" />
+          ))}
+          {CROSSES.map((y) => (
+            <line key={`c${y}`} x1="3" y1={y} x2="57" y2={y} />
+          ))}
+        </g>
+        {/* Frame, throat and shaft */}
+        <ellipse cx="30" cy="26" rx="27" ry="21" fill="none" stroke="#e11d2e" strokeWidth="5" />
+        <path
+          d="M54.4 17 C61 21.5 64 23.5 68 24.5 M54.4 35 C61 30.5 64 28.5 68 27.5"
+          fill="none"
+          stroke="#e11d2e"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        <rect x="66" y="23" width="10" height="6" rx="1" fill="#e11d2e" />
+        {/* Grip with wrap lines, and the butt cap at the handle tip */}
+        <rect x="75" y="22" width="28" height="8" rx="2" fill="#9f1220" />
+        <path
+          d="M78 30 L82 22 M84 30 L88 22 M90 30 L94 22 M96 30 L100 22"
+          stroke="#fff"
+          strokeOpacity="0.3"
+          strokeWidth="1.2"
+        />
+        <rect x="102" y="20.5" width="5" height="11" rx="2" fill="#e11d2e" />
+      </g>
     </svg>
   );
 }

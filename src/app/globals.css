@@ -88,18 +88,21 @@ summary,
   }
 }
 
-/* Photo stack (About): the front photo swings out sideways while still on top,
-   drops behind the pile halfway, then settles into its new slot (--slot, set per card). */
+/* Photo stack (About): the front photo swings out sideways while still on top until it has
+   fully cleared the pile, drops behind it, then glides into its new slot (--slot, set per card).
+   Easing is per segment: a quick swing out, then a smooth settle with no abrupt stop. */
 @keyframes toss-left {
   0% {
     transform: translate(0%, 0%) rotate(0deg) scale(1);
     z-index: 40;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1);
   }
   45% {
-    transform: translate(-80%, -3%) rotate(-14deg) scale(0.95);
+    transform: translate(-110%, -5%) rotate(-14deg) scale(0.95);
     z-index: 40;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
   }
-  55% {
+  46% {
     z-index: 20;
   }
   100% {
@@ -112,12 +115,14 @@ summary,
   0% {
     transform: translate(0%, 0%) rotate(0deg) scale(1);
     z-index: 40;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1);
   }
   45% {
-    transform: translate(80%, -3%) rotate(14deg) scale(0.95);
+    transform: translate(110%, -5%) rotate(14deg) scale(0.95);
     z-index: 40;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
   }
-  55% {
+  46% {
     z-index: 20;
   }
   100% {
