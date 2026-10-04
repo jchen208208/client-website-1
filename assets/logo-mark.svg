@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 164 828 504">
+  <defs>
+    <clipPath id="lw-ball"><circle cx="756" cy="200" r="73"/></clipPath>
+    <mask id="lw-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="750">
+      <rect width="900" height="750" fill="#fff"/>
+      <g fill="none" stroke="#000">
+        <circle cx="334" cy="502" r="47" stroke-width="20"/>
+        <circle cx="756" cy="200" r="83" stroke-width="20"/>
+        <g clip-path="url(#lw-ball)" stroke-width="16">
+          <circle cx="708" cy="92" r="82"/>
+          <circle cx="804" cy="308" r="82"/>
+        </g>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#2b5036" transform="matrix(1 0.068 0 1 0 0)">
+    <path d="M175 183 L243 183 L131 576 L300 566 L321 632 L32 652 Z"/>
+    <path d="M249 258 L261 256 L367.5 486.3 A37 37 0 0 1 300.5 517.7 L222 350 Z"/>
+    <g mask="url(#lw-gaps)">
+      <path d="M356 632 L329 570 L389 519 C451 340 524.4 182.6 700 158 L708 236 C532.4 236.7 485.2 492.9 437 624 Z"/>
+      <path d="M543 400 L556 398 L617 520 L704 270 L779 270 L659 610 L586 612 L517 472 Z"/>
+      <circle cx="756" cy="200" r="73"/>
+    </g>
+  </g>
+</svg>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { navLinks, site } from "@/lib/site";
+import logoMark from "../../assets/logo-mark.svg";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -13,8 +14,7 @@ export default function Header() {
       <div className="glass rounded-2xl text-white">
         <div className="flex h-16 items-center justify-between gap-4 pl-5 pr-2.5">
           <a href="#top" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-            {/* TODO: swap for Luke's final logo file */}
-            <Image src="/logo-placeholder.svg" alt="" width={32} height={32} priority />
+            <Image src={logoMark} alt="" className="h-9 w-auto brightness-0 invert" priority />
             <span className="font-display text-base font-bold uppercase">
               {site.name}
             </span>
