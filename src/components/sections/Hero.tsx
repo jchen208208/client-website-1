@@ -45,7 +45,7 @@ export default function Hero() {
             </PillLink>
             <a
               href="#in-action"
-              className="glass rounded-full px-8 py-4 text-base transition hover:bg-white/15 sm:text-lg"
+              className="glass rounded-full px-9 py-[1.125rem] text-lg transition hover:bg-white/15 sm:text-xl"
             >
               Watch Luke in Action
             </a>

@@ -25,11 +25,11 @@ export default function Home() {
           sidelines
           top="baseline"
           bottom="service"
-          className="scroll-mt-24 pt-12 pb-20 lg:pt-16 lg:pb-28"
+          className="scroll-mt-24 pt-12 pb-24 lg:pt-16 lg:pb-32"
         >
           <About />
         </CourtZone>
-        <CourtZone id="in-action" sidelines centerLine>
+        <CourtZone id="in-action" sidelines centerLine className="pt-0 pb-6 lg:pt-2 lg:pb-8">
           <InAction />
         </CourtZone>
         <Net />

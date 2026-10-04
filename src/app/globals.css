@@ -148,6 +148,24 @@ summary,
   margin-inline: calc(var(--court-w) * 0.08 + var(--court-line) + 1.75rem - 11vw);
 }
 
+/* "Feel the Pace" on desktop: as big as fits between the left singles line (0.75rem clear of it)
+   and a fixed right edge (~0.72 of the left service box's width, measured). --left/--right are
+   offsets from the content's left edge; the heading's bounding box is 7.73em wide in this face,
+   and the slant pulls its top-left 0.18em left of the margin edge. */
+@media (min-width: 64rem) {
+  .pace-heading {
+    --court-w: min(100vw - 1.5rem, 90rem);
+    --col: calc((var(--court-w) - 29vw) / 2 - 0.75rem);
+    --left: calc(0.75rem - (14.5vw - var(--court-w) * 0.125 - var(--court-line)));
+    --right: calc(var(--col) * 0.7245 - 0.276rem);
+    /* Left edge lines up with the TV's (singles-breakout is 3.75rem further in than --left);
+       15% bigger than the old fit, running on into the gap before the paragraph. */
+    --tv-left: calc(var(--left) + 3.25rem);
+    --title-size: calc((var(--right) - var(--left)) * 1.2 / 7.727);
+    margin-left: calc(var(--tv-left) + var(--title-size) * 0.18);
+  }
+}
+
 @media (min-width: 64rem) {
   .singles-breakout {
     margin-inline: calc(var(--court-w) * 0.125 + var(--court-line) + 4.5rem - 14.5vw);

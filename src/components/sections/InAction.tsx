@@ -1,6 +1,10 @@
+import { ballMosaicImage, hashSeed } from "@/components/Mosaic";
 import SectionHeading from "@/components/SectionHeading";
 
 const VIDEO_ID = "98xrwzdyiXY";
+
+// The "Meet Luke" mosaic: light blue shards, one line, a few more columns for the longer title
+const headingFill = ballMosaicImage(10, 2, hashSeed("feel-the-pace"), "#9ad4ff");
 
 // One TV foot: a leg angled out from under the screen, ending in a flat pad.
 // Drawn for the left side; `flip` mirrors it for the right.
@@ -13,21 +17,27 @@ function TvFoot({ flip = false }: { flip?: boolean }) {
   );
 }
 
-// Sits in the service boxes: the two-column header leaves the centre service line clear.
+// Sits in the service boxes: on desktop the heading fills the left box (sized to its width, so
+// it runs to within 0.75rem of the centre service line) and the paragraph sits in the right.
 export default function InAction() {
   return (
     <>
-      <div className="grid items-end gap-4 lg:grid-cols-2 lg:gap-24">
-        <SectionHeading eyebrow="Luke in Action" title="Feel the Pace" />
-        <p className="glass rounded-3xl p-6 text-lg">
-          Live rallies at college-level speed. This is the ball you&apos;ll be training against.
+      <div className="grid items-end gap-6 lg:grid-cols-2">
+        <SectionHeading
+          eyebrow="Luke in Action"
+          title="Feel the Pace"
+          fill={headingFill}
+          className="pace-heading relative top-1.5 -ml-2"
+        />
+        <p className="glass rounded-3xl relative top-7 p-6 font-display text-xl font-bold lg:ml-6">
+          Live rallies at college-level speed. This is the pace you&apos;ll be training against.
         </p>
       </div>
 
       {/* A TV on its stand, showing the match broadcast. The LIVE bug sits in the bezel,
           not over the picture, so YouTube's controls and its bottom-right "watch on
           YouTube" logo stay clickable. */}
-      <div className="singles-breakout mt-10">
+      <div className="singles-breakout mt-14">
         <div className="relative z-10 rounded-[1.5rem] bg-ink p-2 pb-4 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-white/10 sm:rounded-[2rem] sm:p-3.5 sm:pb-6">
           <div
             aria-hidden
