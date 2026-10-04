@@ -141,6 +141,19 @@ summary,
   }
 }
 
+/* The In Action TV stretches from the content edge to just inside the singles lines.
+   Content is inset 11% / 14.5% of the viewport; the singles lines sit 8% / 12.5% into the court. */
+.singles-breakout {
+  --court-w: min(100vw - 1.5rem, 90rem);
+  margin-inline: calc(var(--court-w) * 0.08 + var(--court-line) + 1.75rem - 11vw);
+}
+
+@media (min-width: 64rem) {
+  .singles-breakout {
+    margin-inline: calc(var(--court-w) * 0.125 + var(--court-line) + 4.5rem - 14.5vw);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .photo-card {
     transition: none;

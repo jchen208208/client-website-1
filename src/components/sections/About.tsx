@@ -1,11 +1,22 @@
+import { ballMosaicImage, hashSeed } from "@/components/Mosaic";
 import PhotoStack from "@/components/PhotoStack";
 import { LabelBall } from "@/components/TennisBall";
 import { aboutPhotos, highlights, quickFacts } from "@/lib/site";
 
+// The hero heading's mosaic, in light blue shards instead of tennis-ball yellow; one line, so
+// fewer rows (seeded, so it's fixed)
+const headingFill = ballMosaicImage(8, 2, hashSeed("meet-luke"), "#9ad4ff");
+
 export default function About() {
   return (
     <>
-      <h2 className="origin-top-left skew-x-[10deg] font-display text-4xl font-bold uppercase leading-none sm:text-6xl lg:text-7xl">
+      {/* w-fit keeps the mosaic stretched over the words only, as in the hero. Pulled left by
+          about what the slant pushes the bottom of the letters right, so their feet line up
+          with the paragraph below. */}
+      <h2
+        className="-ml-[0.18em] w-fit origin-top-left skew-x-[10deg] bg-clip-text font-display text-4xl font-bold uppercase leading-none text-transparent sm:text-6xl lg:text-7xl"
+        style={{ backgroundImage: headingFill, backgroundSize: "100% 100%" }}
+      >
         Meet Luke
       </h2>
 

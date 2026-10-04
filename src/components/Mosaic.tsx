@@ -115,18 +115,19 @@ export default function Mosaic({
   );
 }
 
-// White with tennis-ball shards (--color-ball at varying strengths), for filling text (background-clip: text)
-const BALL: Tint[] = [
-  { fill: "#d9f04a", opacity: 1 },
-  { fill: "#d9f04a", opacity: 0.35 },
-  { fill: "#d9f04a", opacity: 0.7 },
-  { fill: "#d9f04a", opacity: 0.15 },
+// White with shards of one colour at varying strengths, for filling text (background-clip: text).
+// Tennis-ball yellow (--color-ball) unless another colour is given.
+const shardTints = (fill: string): Tint[] => [
+  { fill, opacity: 1 },
+  { fill, opacity: 0.35 },
+  { fill, opacity: 0.7 },
+  { fill, opacity: 0.15 },
   null, // pure white
 ];
 
 // The same mosaic as a CSS background-image value (stretched with background-size: 100% 100%)
-export function ballMosaicImage(cols: number, rows: number, seed: number) {
-  const polygons = mosaicShapes(cols, rows, seed, BALL)
+export function ballMosaicImage(cols: number, rows: number, seed: number, fill = "#d9f04a") {
+  const polygons = mosaicShapes(cols, rows, seed, shardTints(fill))
     .map((s) =>
       s.tint ? `<polygon points='${s.points}' fill='${s.tint.fill}' fill-opacity='${s.tint.opacity}'/>` : "",
     )

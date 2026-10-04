@@ -7,11 +7,15 @@ import lukeCutout from "../../../assets/img1-cutout.png";
 // White letters with tennis-ball shards, the same mosaic as the court (seeded, so it's fixed)
 const heroFill = ballMosaicImage(7, 4, hashSeed("hero"));
 
+// Softens the planted shoe on the baseline (the bottom ~5% of the cutout, where the photo crops
+// it) down to about a third strength
+const shoeFade = "linear-gradient(to bottom, black 92%, rgb(0 0 0 / 0.35))";
+
 // Sits in the run-off above the baseline, straight on the court. Luke is a cutout (img1 with
 // its background removed) so the court shows around him.
 export default function Hero() {
   return (
-    <div className="grid min-h-[calc(100svh-11rem)] gap-x-8 lg:grid-cols-[minmax(0,1fr)_auto] [--hero-size:clamp(2.5rem,7vw,7.5rem)]">
+    <div className="grid min-h-[calc(100svh-11rem)] grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-[auto_minmax(auto,1fr)] [--hero-size:clamp(2.5rem,7vw,7.5rem)]">
       <div className="flex flex-col justify-center pt-8 lg:pt-12">
         {/* Slanted with the tops leaning left, anchored top-left so it stays on its left edge.
             w-fit keeps the mosaic stretched over the words only, not the full row. */}
@@ -49,16 +53,27 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* The negative margins match the section's bottom padding (pb-20 lg:pb-28 in page.tsx),
-          so his feet land on the baseline drawn at the top of the next zone. The original photo
-          crops his back foot, so the very bottom fades out instead of ending on a hard edge. */}
-      <Image
-        src={lukeCutout}
-        alt="Luke hitting a forehand"
-        preload
-        sizes="(min-width: 1024px) 500px, 80vw"
-        className="mx-auto mt-12 -mb-20 h-[min(80svh,40rem)] w-auto self-end drop-shadow-[0_18px_30px_rgba(0,0,0,0.3)] [mask-image:linear-gradient(to_bottom,black_93%,transparent)] lg:mt-0 lg:-mb-28 lg:h-[min(100svh,64rem)] lg:-translate-x-16"
-      />
+      {/* The negative bottom margins match the section's bottom padding (pb-20 lg:pb-28 in
+          page.tsx), so the bottom of the photo, where his left foot is cropped, lands on the
+          baseline drawn at the top of the next zone. On desktop he's a full viewport tall: the
+          section's min height (100svh - 11rem) plus its pt-24 and pb-28 puts the baseline 2rem
+          below the viewport bottom, so his top sits 2rem from the top and the racket tip is level
+          with the nav's Book a Hit button. The -mt-16 keeps him from stretching the section. His
+          column takes whatever width the text leaves, and mx-auto centres him in it (then nudged
+          1rem right). */}
+      <div
+        className="mx-auto mt-12 -mb-20 h-[min(80svh,40rem)] max-w-full self-end drop-shadow-[0_18px_30px_rgba(0,0,0,0.3)] lg:-mt-16 lg:-mb-28 lg:h-svh lg:translate-x-4"
+        style={{ aspectRatio: `${lukeCutout.width} / ${lukeCutout.height}` }}
+      >
+        <Image
+          src={lukeCutout}
+          alt="Luke hitting a forehand"
+          preload
+          sizes="(min-width: 1024px) 600px, 96vw"
+          className="h-auto w-full"
+          style={{ maskImage: shoeFade }}
+        />
+      </div>
     </div>
   );
 }
