@@ -27,7 +27,7 @@ export const quickFacts = [
   { label: "Certification", value: "Tennis Canada Certified" },
   {
     label: "Focus",
-    value: "All ages & skill levels (juniors to competitive adults)",
+    value: "All ages & skills, from juniors to competitive adults",
   },
 ];
 

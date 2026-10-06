@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Cinzel, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 // Site-wide font: Archivo (SIL Open Font License, free for commercial use), used at its
@@ -10,6 +10,20 @@ const archivo = Archivo({
   variable: "--font-archivo",
 });
 
+// Engraved-award faces for the career highlight plaques (both SIL Open Font License):
+// Cinzel's Roman capitals for the titles, Cormorant Garamond for the lines beneath
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-cinzel",
+});
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+});
+
 export const metadata: Metadata = {
   title: "Hit with Luke | Tennis Hitting Sessions",
   description:
@@ -18,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} h-full antialiased`}>
+    <html lang="en" className={`${archivo.variable} ${cinzel.variable} ${cormorant.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
   );

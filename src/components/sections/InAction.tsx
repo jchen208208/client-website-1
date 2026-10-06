@@ -27,7 +27,7 @@ export default function InAction() {
           eyebrow="Luke in Action"
           title="Feel the Pace"
           fill={headingFill}
-          className="pace-heading relative top-1.5 -ml-2"
+          className="pace-heading relative top-3.5 -ml-2"
         />
         <p className="glass rounded-3xl relative top-7 p-6 font-display text-xl font-bold lg:ml-6">
           Live rallies at college-level speed. This is the pace you&apos;ll be training against.

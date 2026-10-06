@@ -25,7 +25,7 @@ export default function Home() {
           sidelines
           top="baseline"
           bottom="service"
-          className="scroll-mt-24 pt-12 pb-24 lg:pt-16 lg:pb-32"
+          className="scroll-mt-24 pt-12 pb-14 lg:pt-16 lg:pb-16"
         >
           <About />
         </CourtZone>
