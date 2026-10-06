@@ -3,6 +3,8 @@ import { ballMosaicImage, hashSeed } from "@/components/Mosaic";
 import PillLink from "@/components/PillLink";
 import TennisBall from "@/components/TennisBall";
 import lukeCutout from "../../../assets/img1-cutout.png";
+import serveCutout from "../../../assets/action-shot3-cutout.png";
+import forehandCutout from "../../../assets/action-shot2-cutout.png";
 
 // White letters with tennis-ball shards, the same mosaic as the court (seeded, so it's fixed)
 const heroFill = ballMosaicImage(7, 4, hashSeed("hero"));
@@ -36,7 +38,7 @@ export default function Hero() {
             right by ~0.34× the heading size (measured; scales with the heading) */}
         <div className="mt-10 ml-[calc(var(--hero-size)*0.34)] max-w-2xl">
           <p className="text-lg leading-snug drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] sm:text-xl lg:text-2xl">
-            Build consistency and sharpen your match play with Luke, a varsity college player
+            Build consistency and sharpen your match play with Luke, a&nbsp;varsity college player
             and Tennis Canada certified coach.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -60,11 +62,26 @@ export default function Hero() {
           below the viewport bottom, so his top sits 2rem from the top and the racket tip is level
           with the nav's Book a Hit button. The -mt-16 keeps him from stretching the section. His
           column takes whatever width the text leaves, and mx-auto centres him in it (then nudged
-          1rem right). */}
+          1rem right).
+          Two more cutouts (action-shot3 and action-shot2) sit behind him, smaller and lifted off
+          the baseline so they read as further back, each leaning out to its own side. They're
+          absolute so they don't widen the column; page.tsx clips any horizontal overflow. */}
       <div
-        className="mx-auto mt-12 -mb-20 h-[min(80svh,40rem)] max-w-full self-end drop-shadow-[0_18px_30px_rgba(0,0,0,0.3)] lg:-mt-16 lg:-mb-28 lg:h-svh lg:translate-x-4"
+        className="relative isolate mx-auto mt-12 -mb-20 h-[min(80svh,40rem)] max-w-full self-end drop-shadow-[0_18px_30px_rgba(0,0,0,0.3)] lg:-mt-16 lg:-mb-28 lg:h-svh lg:translate-x-4"
         style={{ aspectRatio: `${lukeCutout.width} / ${lukeCutout.height}` }}
       >
+        <Image
+          src={serveCutout}
+          alt=""
+          sizes="(min-width: 1024px) 380px, 50vw"
+          className="absolute right-[60%] bottom-[10%] -z-10 h-[72%] w-auto max-w-none origin-bottom -rotate-[8deg]"
+        />
+        <Image
+          src={forehandCutout}
+          alt=""
+          sizes="(min-width: 1024px) 260px, 35vw"
+          className="absolute bottom-[10%] left-[58%] -z-10 h-[72%] w-auto max-w-none origin-bottom rotate-[8deg]"
+        />
         <Image
           src={lukeCutout}
           alt="Luke hitting a forehand"
