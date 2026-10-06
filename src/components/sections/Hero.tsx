@@ -62,32 +62,33 @@ export default function Hero() {
           below the viewport bottom, so his top sits 2rem from the top and the racket tip is level
           with the nav's Book a Hit button. The -mt-16 keeps him from stretching the section. His
           column takes whatever width the text leaves, and mx-auto centres him in it (then nudged
-          1rem right).
+          2.25rem right, or 3.25rem on desktop).
           Two more cutouts (action-shot3 and action-shot2) sit behind him, smaller and lifted off
-          the baseline so they read as further back, each leaning out to its own side. They're
-          absolute so they don't widen the column; page.tsx clips any horizontal overflow. */}
+          the baseline so they read as further back (the serve a bit bigger than the forehand),
+          each leaning out to its own side. They're absolute so they don't widen the column;
+          page.tsx clips any horizontal overflow. */}
       <div
-        className="relative isolate mx-auto mt-12 -mb-20 h-[min(80svh,40rem)] max-w-full self-end drop-shadow-[0_18px_30px_rgba(0,0,0,0.3)] lg:-mt-16 lg:-mb-28 lg:h-svh lg:translate-x-4"
+        className="relative isolate mx-auto mt-12 -mb-20 h-[min(80svh,40rem)] max-w-full self-end drop-shadow-[0_18px_30px_rgba(0,0,0,0.3)] lg:-mt-16 lg:-mb-28 lg:h-svh translate-x-9 lg:translate-x-13"
         style={{ aspectRatio: `${lukeCutout.width} / ${lukeCutout.height}` }}
       >
         <Image
           src={serveCutout}
           alt=""
-          sizes="(min-width: 1024px) 380px, 50vw"
-          className="absolute right-[60%] bottom-[10%] -z-10 h-[72%] w-auto max-w-none origin-bottom -rotate-[8deg]"
+          sizes="(min-width: 1024px) 440px, 60vw"
+          className="absolute right-[54%] bottom-[10%] -z-10 h-[84%] w-auto max-w-none origin-bottom -translate-x-3 -rotate-[14deg]"
         />
         <Image
           src={forehandCutout}
           alt=""
           sizes="(min-width: 1024px) 260px, 35vw"
-          className="absolute bottom-[10%] left-[58%] -z-10 h-[72%] w-auto max-w-none origin-bottom rotate-[8deg]"
+          className="absolute bottom-[10%] left-[58%] -z-10 h-[68%] w-auto max-w-none origin-bottom rotate-[13deg]"
         />
         <Image
           src={lukeCutout}
           alt="Luke hitting a forehand"
           preload
           sizes="(min-width: 1024px) 600px, 96vw"
-          className="h-auto w-full"
+          className="h-auto w-full translate-x-10"
           style={{ maskImage: shoeFade }}
         />
       </div>
