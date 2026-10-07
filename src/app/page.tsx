@@ -33,7 +33,7 @@ export default function Home() {
           <InAction />
         </CourtZone>
         <Net />
-        <CourtZone id="rates" sidelines centerLine>
+        <CourtZone id="rates" sidelines centerLine className="pt-5 pb-12 lg:pt-6 lg:pb-14">
           <Rates />
         </CourtZone>
         <CourtZone id="book" sidelines top="service" bottom="baseline">

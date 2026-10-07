@@ -75,20 +75,20 @@ export default function Hero() {
           src={serveCutout}
           alt=""
           sizes="(min-width: 1024px) 440px, 60vw"
-          className="absolute right-[54%] bottom-[10%] -z-10 h-[84%] w-auto max-w-none origin-bottom -translate-x-3 -rotate-[14deg]"
+          className="absolute right-[54%] bottom-[10%] -z-10 h-[84%] w-auto max-w-none origin-bottom -translate-x-3 -rotate-[14deg] brightness-115"
         />
         <Image
           src={forehandCutout}
           alt=""
           sizes="(min-width: 1024px) 260px, 35vw"
-          className="absolute bottom-[10%] left-[58%] -z-10 h-[68%] w-auto max-w-none origin-bottom rotate-[13deg]"
+          className="absolute bottom-[10%] left-[58%] -z-10 h-[68%] w-auto max-w-none origin-bottom rotate-[13deg] brightness-115"
         />
         <Image
           src={lukeCutout}
           alt="Luke hitting a forehand"
           preload
           sizes="(min-width: 1024px) 600px, 96vw"
-          className="h-auto w-full translate-x-10"
+          className="h-auto w-full translate-x-10 brightness-115"
           style={{ maskImage: shoeFade }}
         />
       </div>
