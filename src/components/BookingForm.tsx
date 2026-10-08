@@ -6,8 +6,9 @@ import { submitBooking, type BookingState } from "@/app/actions";
 
 const initialState: BookingState = { status: "idle" };
 
+const lineClass = "border-0 border-b border-[#14110e]/55";
 const inputClass =
-  "w-full border-0 border-b border-[#14110e]/55 bg-transparent px-1 py-3 text-[#14110e] placeholder:text-[#14110e]/75 focus:border-court-in focus:outline-none";
+  "w-full bg-transparent px-1 py-3 text-[#14110e] placeholder:text-[#14110e]/75 focus:border-court-in focus:outline-none";
 
 export default function BookingForm() {
   const [state, formAction, pending] = useActionState(submitBooking, initialState);
@@ -44,16 +45,16 @@ export default function BookingForm() {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="grid gap-4">
             <label className="sr-only" htmlFor="name">Name</label>
-            <input id="name" name="name" placeholder="Name" required autoComplete="name" className={inputClass} />
+            <input id="name" name="name" placeholder="Name" required autoComplete="name" className={`${inputClass} ${lineClass}`} />
 
             <label className="sr-only" htmlFor="phone">Phone number</label>
-            <input id="phone" name="phone" type="tel" placeholder="Phone number" required autoComplete="tel" className={inputClass} />
+            <input id="phone" name="phone" type="tel" placeholder="Phone number" required autoComplete="tel" className={`${inputClass} ${lineClass}`} />
 
             <label className="sr-only" htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="Email" required autoComplete="email" className={inputClass} />
+            <input id="email" name="email" type="email" placeholder="Email" required autoComplete="email" className={`${inputClass} ${lineClass}`} />
 
             <label className="sr-only" htmlFor="preferredTime">Preferred date / time</label>
-            <input id="preferredTime" name="preferredTime" placeholder="Preferred date / time (e.g. Sat mornings)" required className={inputClass} />
+            <input id="preferredTime" name="preferredTime" placeholder="Preferred date / time (e.g. Sat mornings)" required className={`${inputClass} ${lineClass}`} />
           </div>
 
           <div>
@@ -62,7 +63,7 @@ export default function BookingForm() {
               id="goals"
               name="goals"
               placeholder="Your goals / questions (optional)"
-              className={`${inputClass} h-full min-h-40 resize-none leading-[2.75rem]`}
+              className={`${inputClass} h-full min-h-40 resize-none border border-solid border-[#14110e]/35 bg-[#14110e]/[0.05] p-3 focus:bg-[#14110e]/[0.03]`}
             />
           </div>
         </div>
