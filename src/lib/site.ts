@@ -72,11 +72,11 @@ export const singleSession = {
   features: [
     {
       title: "Custom Training Plan",
-      body: "Tailored entirely to your goals—consistent baseline rallying, point play simulations, target drills, or serve & return practice.",
+      body: "Tailored entirely to your goals: consistent baseline rallying, point play simulations, target drills, or serve & return practice.",
     },
     {
       title: "College-Level Pace",
-      body: "Heavy groundstrokes, deep ball placement, and real match-speed intensity with zero downtime.",
+      body: "Heavy groundstrokes, deep ball placement, match-speed intensity, and unreal consistency.",
     },
     {
       title: "Match Scenarios",

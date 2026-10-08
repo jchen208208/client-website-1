@@ -92,6 +92,19 @@ summary,
   }
 }
 
+/* Scoreboard digit (Rates): flips over like a flip-board number when its tile is hovered */
+@keyframes flip-digit {
+  0% {
+    transform: perspective(300px) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(300px) rotateX(-90deg);
+  }
+  100% {
+    transform: perspective(300px) rotateX(0deg);
+  }
+}
+
 /* Photo stack (About): the front photo swings out sideways while still on top until it has
    fully cleared the pile, drops behind it, then glides into its new slot (--slot, set per card).
    Easing is per segment: a quick swing out, then a smooth settle with no abrupt stop. */
