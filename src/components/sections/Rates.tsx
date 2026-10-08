@@ -1,4 +1,4 @@
-import { ballMosaicImage, hashSeed } from "@/components/Mosaic";
+import { ballMosaicImage, GREEN_SHADES, hashSeed, shadeMosaicImage } from "@/components/Mosaic";
 import PillLink from "@/components/PillLink";
 import SectionHeading from "@/components/SectionHeading";
 import { LabelBall } from "@/components/TennisBall";
@@ -9,11 +9,14 @@ const headingFill = ballMosaicImage(6, 4, hashSeed("hitting-sessions"), "#9ad4ff
 
 // Scoreboard tiles: painted white frame, Wimbledon-green enamel face, flip-board digit
 const SB_FRAME = "linear-gradient(160deg, #fbfbf6, #e4e6dc 55%, #c9ccc0)";
-const SB_FACE = [
-  "repeating-linear-gradient(0deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 4px)",
-  "linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 40%)",
-  "linear-gradient(160deg, #1f5a3a, #164a2e 55%, #0f3a22)",
-].join(", ");
+// Each tile gets its own shard layout; a wide, short face, fewer, larger shards
+const sbFace = (seed: string) =>
+  [
+    "repeating-linear-gradient(0deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 4px)",
+    "linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 40%)",
+    shadeMosaicImage(4, 2, hashSeed(seed), GREEN_SHADES),
+  ].join(", ");
+const SB_FACES = ["0", "1", "2", "3"].map((n) => sbFace(`scoreboard-${n}`));
 const SB_RIVET = "radial-gradient(circle at 35% 30%, #f4f4ee, #8a8d82 70%)";
 const SB_DIGIT = "linear-gradient(180deg, #2a2a2a, #121212 50%, #1c1c1c 50%, #0c0c0c)";
 const TENNIS_SCORES = ["0", "15", "30", "40"];
@@ -63,7 +66,7 @@ export default function Rates() {
           >
             <div
               className="relative flex h-full items-center gap-4 px-5 py-5 shadow-[inset_0_2px_6px_rgba(0,0,0,0.55),inset_0_-1px_0_rgba(255,255,255,0.12)]"
-              style={{ background: SB_FACE }}
+              style={{ background: SB_FACES[i], backgroundSize: "auto, auto, 100% 100%" }}
             >
               {/* Corner rivets */}
               {["left-1.5 top-1.5", "right-1.5 top-1.5", "left-1.5 bottom-1.5", "right-1.5 bottom-1.5"].map(

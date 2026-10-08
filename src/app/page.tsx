@@ -36,7 +36,7 @@ export default function Home() {
         <CourtZone id="rates" sidelines centerLine className="pt-5 pb-12 lg:pt-6 lg:pb-14">
           <Rates />
         </CourtZone>
-        <CourtZone id="book" sidelines top="service" bottom="baseline">
+        <CourtZone id="book" sidelines top="service" bottom="baseline" className="pt-14 pb-20 lg:pt-20 lg:pb-28">
           <Book />
         </CourtZone>
         <CourtZone id="testimonials">

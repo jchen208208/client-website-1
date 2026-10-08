@@ -135,3 +135,15 @@ export function ballMosaicImage(cols: number, rows: number, seed: number, fill =
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect width='100' height='100' fill='#fff'/>${polygons}</svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
+
+// A mosaic of opaque shards in the given shades, as a CSS background-image value
+export function shadeMosaicImage(cols: number, rows: number, seed: number, shades: string[]) {
+  const polygons = mosaicShapes(cols, rows, seed, shades.map((fill) => ({ fill, opacity: 1 })))
+    .map((s) => (s.tint ? `<polygon points='${s.points}' fill='${s.tint.fill}'/>` : ""))
+    .join("");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect width='100' height='100' fill='${shades[0]}'/>${polygons}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+// Wimbledon-green shades for enamel-like mosaics (scoreboard tiles, booking ticket)
+export const GREEN_SHADES = ["#164a2e", "#1f5a3a", "#256b44", "#123f27", "#1b5236"];
