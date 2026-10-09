@@ -24,7 +24,7 @@ export const quickFacts = [
     label: "Experience",
     value: "3+ years of club coaching & private high-performance hitting",
   },
-  { label: "Certification", value: "Tennis Canada Certified" },
+  { label: "Certification", value: "Tennis Canada\nCertified" },
   {
     label: "Focus",
     value: "All ages & skills, from juniors to competitive adults",

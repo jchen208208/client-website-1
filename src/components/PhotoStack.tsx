@@ -78,7 +78,7 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
                     src={photo.src}
                     alt={photo.alt ?? photo.label}
                     fill
-                    sizes="(min-width: 1024px) 460px, (min-width: 640px) 490px, 80vw"
+                    sizes="(min-width: 1024px) 27vw, (min-width: 640px) 490px, 80vw"
                     className="object-cover"
                   />
                 ) : (

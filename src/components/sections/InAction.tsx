@@ -3,8 +3,8 @@ import SectionHeading from "@/components/SectionHeading";
 
 const VIDEO_ID = "98xrwzdyiXY";
 
-// The "Meet Luke" mosaic: light blue shards, one line, a few more columns for the longer title
-const headingFill = ballMosaicImage(10, 2, hashSeed("feel-the-pace"), "#9ad4ff");
+// Same light blue mosaic heading as "Hitting Sessions": two lines
+const headingFill = ballMosaicImage(6, 4, hashSeed("feel-the-pace"), "#9ad4ff");
 
 // One TV foot: a leg angled out from under the screen, ending in a flat pad.
 // Drawn for the left side; `flip` mirrors it for the right.
@@ -17,20 +17,30 @@ function TvFoot({ flip = false }: { flip?: boolean }) {
   );
 }
 
-// Sits in the service boxes: on desktop the heading fills the left box (sized to its width, so
-// it runs to within 0.75rem of the centre service line) and the paragraph sits in the right.
+// Sits in the service boxes: on desktop the heading (the same size as "Career Highlights", on
+// two lines) sits in the left box and the paragraph, one sentence per line, in the right (see
+// .service-box-right). The paragraph is centred between the service line above and the TV
+// below: the row starts 0.5rem under the line (the zone's pt-2) and the TV is 3.5rem under the
+// row (mt-14), so it's centred in the row and nudged 1.5rem down.
 export default function InAction() {
   return (
     <>
       <div className="grid items-end gap-6 lg:grid-cols-2">
         <SectionHeading
           eyebrow="Luke in Action"
-          title="Feel the Pace"
+          title={
+            <>
+              Feel the
+              <br />
+              Pace
+            </>
+          }
           fill={headingFill}
-          className="pace-heading relative top-3.5 -ml-2"
+          className="pace-size pace-heading relative top-3.5 -ml-2"
         />
-        <p className="glass rounded-3xl relative top-7 p-6 font-display text-xl font-bold lg:ml-6">
-          Live rallies at college-level speed. This is the pace you&apos;ll be training against.
+        <p className="glass service-box-right rounded-3xl relative top-7 p-6 font-display text-xl font-bold lg:top-6 lg:self-center lg:text-[1.09375rem]">
+          Live rallies at college-level speed. <br className="max-lg:hidden" />
+          This is the pace you&apos;ll be training against.
         </p>
       </div>
 

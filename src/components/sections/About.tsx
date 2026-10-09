@@ -43,7 +43,7 @@ export default function About() {
           about what the slant pushes the bottom of the letters right, so their feet line up
           with the paragraph below. */}
       <h2
-        className="-ml-[0.18em] w-fit origin-top-left skew-x-[10deg] bg-clip-text font-display text-4xl font-bold uppercase leading-none text-transparent sm:text-6xl lg:text-7xl"
+        className="-ml-[0.18em] w-fit origin-top-left skew-x-[10deg] bg-clip-text font-display text-[2rem] font-bold uppercase leading-none text-transparent sm:text-[3.375rem] lg:text-[4rem]"
         style={{ backgroundImage: headingFill, backgroundSize: "100% 100%" }}
       >
         Meet Luke
@@ -51,10 +51,10 @@ export default function About() {
 
       <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-12">
         {/* Straight on the court; trim-cap-top lines the first line's capitals up with the top of the
-            front photo. On desktop the size scales with the column width (cqi) so the paragraph stays
-            about as tall as the photo, which grows with the column too. */}
+            front photo. On desktop the size scales with the column width (cqi) so the last line sits
+            on the bottom of the front photo. */}
         <div className="@container">
-          <p className="trim-cap-top text-xl leading-[1.7] sm:text-2xl lg:text-[length:calc(0.19rem+6.4cqi)]">
+          <p className="trim-cap-top text-xl leading-[1.7] sm:text-2xl lg:text-[length:calc(0.55rem+4.375cqi)]">
             I am an active collegiate player (10.6 UTR) with over three years of experience
             coaching at local clubs and running high-performance hitting sessions. Working with
             players of all ages and skill levels, I focus on delivering heavy baseline pace,
@@ -65,36 +65,41 @@ export default function About() {
         {/* On desktop it breaks out past the singles line (see .stack-breakout) and is pulled up
             by the heading's height plus the gap below it, so the front photo's top lines up with
             the top of "Meet Luke" */}
-        <div className="stack-breakout self-start lg:-mb-52 lg:-translate-y-32">
+        <div className="stack-breakout self-start lg:-mb-52 lg:-translate-x-6 lg:-translate-y-30">
           <PhotoStack photos={aboutPhotos} />
         </div>
       </div>
 
       {/* Stacked on phones and tablets; one row on desktop, where the labels shrink slightly
-          at the narrowest widths so "Certification" fits this wide typeface */}
-      <dl className="mt-16 grid gap-5 lg:mt-20 lg:grid-cols-3">
+          at the narrowest widths so "Certification" fits this wide typeface. On desktop the row
+          reaches its boxes' padding (1.25rem) past the content edges, so their text lines up with
+          the paragraph above, and the columns are sized so each box's text fits on two lines. */}
+      <dl className="mt-16 grid gap-5 lg:mt-20 lg:-mx-5 lg:grid-cols-[1.27fr_1fr_1.15fr] lg:gap-x-3">
         {quickFacts.map((fact) => (
-          <div key={fact.label} className="glass relative rounded-2xl px-6 py-5 transition duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:bg-white/10 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_-1px_1px_rgba(0,0,0,0.08),0_26px_50px_-16px_rgba(0,0,0,0.55)]">
+          <div key={fact.label} className="glass relative rounded-2xl px-6 py-5 lg:px-5 transition duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:bg-white/10 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_-1px_1px_rgba(0,0,0,0.08),0_26px_50px_-16px_rgba(0,0,0,0.55)]">
             <dt className="flex items-center gap-2.5 text-lg font-semibold uppercase tracking-[0.14em] lg:text-base lg:tracking-[0.02em] xl:text-lg xl:tracking-[0.14em]">
               <LabelBall />
               {fact.label}
             </dt>
-            <dd className="mt-2 text-lg leading-relaxed">{fact.value}</dd>
+            {/* pre-line keeps a value's own line breaks ("Tennis Canada / Certified"), which
+                leave room for the Tennis Canada logo beside the text */}
+            <dd className="mt-2 whitespace-pre-line text-[1.0625rem] leading-relaxed">{fact.value}</dd>
             {fact.label === "Certification" && (
               <Image
                 src={tennisCanadaLogo}
                 alt="Tennis Canada"
-                className="absolute right-3 top-1/2 size-16 -translate-y-[25%] object-contain"
+                className="absolute right-6 bottom-3 size-16 object-contain sm:size-20 lg:right-5 lg:bottom-2 lg:size-18"
               />
             )}
           </div>
         ))}
       </dl>
 
-      {/* Same size as "Feel the Pace" (see .pace-size) */}
+      {/* Same size as "Feel the Pace" (see .pace-size). Centred over the plaques; slanted about
+          its middle so the slant doesn't push it off centre. */}
       <div className="@container pace-size mt-24">
         <h3
-          className="-ml-[0.18em] w-fit origin-top-left skew-x-[10deg] bg-clip-text font-display text-[length:var(--title-size,min(4.5rem,9.6cqi))] font-bold uppercase leading-none text-transparent"
+          className="mx-auto w-fit origin-center skew-x-[10deg] text-center bg-clip-text font-display text-[length:var(--title-size,min(4.5rem,9.6cqi))] font-bold uppercase leading-none text-transparent"
           style={{ backgroundImage: highlightsFill, backgroundSize: "100% 100%" }}
         >
           Career Highlights
@@ -122,7 +127,7 @@ export default function About() {
               >
                 {/* Engraved double rule around the edge of the plate */}
                 <span aria-hidden className="absolute inset-2 border border-[#3b2708]/35 shadow-[0_1px_0_rgba(255,255,255,0.5)]" />
-                <span aria-hidden className="absolute inset-[11px] border border-[#3b2708]/20" />
+                <span aria-hidden className="absolute inset-[0.6875rem] border border-[#3b2708]/20" />
 
                 <p className="font-engraved text-lg font-bold tracking-[0.12em] uppercase sm:text-xl">
                   {group.category}

@@ -26,6 +26,26 @@
   }
 }
 
+/* Desktop scales as one composition. The root font size (and so every rem) follows the
+   viewport, so a different screen size or shape, or browser zoom, resizes the whole layout
+   together instead of pulling the court and hero away from the text. Designed at a 1707 × 898
+   viewport, where 1rem = 16px; it fits whichever of width or height is tighter, so the hero
+   still fits a wide, short screen, and it never goes below 12px. */
+@media (min-width: 64rem) {
+  html {
+    font-size: max(12px, min(100vw / 106.6875, 100svh / 56.125));
+  }
+
+  :root {
+    /* 1% of the composition's width: 1vw at the design's shape, but tied to rem when height
+       sets the scale, so nothing sized by it outgrows the rest. Use it instead of vw. */
+    --u: min(1vw, 1.066875rem);
+    /* The design viewport's height; use it instead of 100svh */
+    --view-h: 56.125rem;
+    --court-line: 0.25rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -157,7 +177,8 @@ summary,
 }
 
 /* The In Action TV stretches from the content edge to just inside the singles lines.
-   Content is inset 11% / 14.5% of the viewport; the singles lines sit 8% / 12.5% into the court. */
+   Content is inset 11% of the viewport (14.5 --u on desktop); the singles lines sit 8% / 12.5%
+   into the court. */
 .singles-breakout {
   --court-w: min(100vw - 1.5rem, 90rem);
   margin-inline: calc(var(--court-w) * 0.08 + var(--court-line) + 1.75rem - 11vw);
@@ -171,28 +192,34 @@ summary,
   /* Same title size as "Feel the Pace", for other headings that should match it */
   .pace-size {
     --court-w: min(100vw - 1.5rem, 90rem);
-    --col: calc((var(--court-w) - 29vw) / 2 - 0.75rem);
-    --left: calc(0.75rem - (14.5vw - var(--court-w) * 0.125 - var(--court-line)));
+    --col: calc((var(--court-w) - var(--u) * 29) / 2 - 0.75rem);
+    --left: calc(0.75rem - (var(--u) * 14.5 - var(--court-w) * 0.125 - var(--court-line)));
     --right: calc(var(--col) * 0.7245 - 0.276rem);
     --title-size: calc((var(--right) - var(--left)) * 1.2 / 7.727);
   }
 
+  /* "Feel the Pace" (with .pace-size): left edge lined up with the TV's (singles-breakout is
+     3.75rem further in than --left) */
   .pace-heading {
+    margin-left: calc(var(--left) + 3.25rem + var(--title-size) * 0.18);
+  }
+}
+
+/* Across the right service box on desktop, 1.5rem clear of the centre service line and the
+   singles line (the In Action paragraph, the Rates cards). For the right column of a two-column
+   grid, which starts half the grid's column gap (--col-gap, default 1.5rem) right of the centre
+   and ends at the content edge (14.5 --u in from the court's edge). */
+@media (min-width: 64rem) {
+  .service-box-right {
     --court-w: min(100vw - 1.5rem, 90rem);
-    --col: calc((var(--court-w) - 29vw) / 2 - 0.75rem);
-    --left: calc(0.75rem - (14.5vw - var(--court-w) * 0.125 - var(--court-line)));
-    --right: calc(var(--col) * 0.7245 - 0.276rem);
-    /* Left edge lines up with the TV's (singles-breakout is 3.75rem further in than --left);
-       15% bigger than the old fit, running on into the gap before the paragraph. */
-    --tv-left: calc(var(--left) + 3.25rem);
-    --title-size: calc((var(--right) - var(--left)) * 1.2 / 7.727);
-    margin-left: calc(var(--tv-left) + var(--title-size) * 0.18);
+    margin-left: calc(var(--court-line) / 2 + 1.5rem - var(--col-gap, 1.5rem) / 2);
+    margin-right: calc(var(--court-w) * 0.125 + var(--court-line) + 1.5rem - var(--u) * 14.5);
   }
 }
 
 @media (min-width: 64rem) {
   .singles-breakout {
-    margin-inline: calc(var(--court-w) * 0.125 + var(--court-line) + 4.5rem - 14.5vw);
+    margin-inline: calc(var(--court-w) * 0.125 + var(--court-line) + 4.5rem - var(--u) * 14.5);
   }
 }
 

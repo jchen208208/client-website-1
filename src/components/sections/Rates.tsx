@@ -57,7 +57,8 @@ export default function Rates() {
         </div>
       </div>
 
-      <ul className="grid auto-rows-fr gap-4 lg:-translate-y-[11px]">
+      {/* Across the right service box (the grid's column gap is gap-24) */}
+      <ul className="service-box-right grid auto-rows-fr gap-4 [--col-gap:6rem] lg:-translate-y-[0.6875rem]">
         {singleSession.features.map((f, i) => (
           <li
             key={f.title}
@@ -89,7 +90,7 @@ export default function Rates() {
                 <span className="absolute inset-x-0 top-1/2 h-px bg-black/70 shadow-[0_1px_0_rgba(255,255,255,0.12)]" />
               </span>
               <div className="text-[1.25rem] leading-snug">
-                <span className="flex items-center gap-2 font-display text-[1.1875rem] font-bold uppercase tracking-wide sm:whitespace-nowrap">
+                <span className="flex items-center gap-2 font-display text-[1.125rem] font-bold uppercase tracking-wide sm:whitespace-nowrap">
                   <LabelBall />
                   {f.title}
                 </span>

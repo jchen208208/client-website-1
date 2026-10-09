@@ -17,7 +17,7 @@ export default function Home() {
       <Backdrop />
       <Header />
       <main className="flex-1">
-        <CourtZone id="top" className="pt-24 pb-20 lg:pb-28" contentClassName="px-[4%] lg:px-[2%]">
+        <CourtZone id="top" className="pt-24 pb-20 lg:pb-28" contentClassName="px-[4%] lg:px-[calc(var(--u)*2)]">
           <Hero />
         </CourtZone>
         <CourtZone

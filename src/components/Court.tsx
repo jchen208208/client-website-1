@@ -54,7 +54,7 @@ export function CourtZone({
   top,
   bottom,
   className = "py-20 lg:py-28",
-  contentClassName = "px-[11%] lg:px-[14.5%]",
+  contentClassName = "px-[11%] lg:px-[calc(var(--u)*14.5)]",
   children,
 }: {
   id?: string;
