@@ -22,7 +22,7 @@ export default function BookingForm() {
           </p>
         }
       >
-        <p className="py-6 text-center text-lg" role="status">
+        <p className="whitespace-pre-line py-6 text-center text-lg" role="status">
           {state.message}
         </p>
       </Ticket>

@@ -56,6 +56,6 @@ export async function submitBooking(
 
   return {
     status: "success",
-    message: `Thanks ${booking.name}! Luke will be in touch shortly to confirm your hit.`,
+    message: `Thanks ${booking.name}!\nLuke will be in touch shortly to confirm your hit.`,
   };
 }

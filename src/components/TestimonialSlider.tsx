@@ -48,7 +48,7 @@ export default function TestimonialSlider({
           go(dx < 0 ? 1 : -1);
         }
       }}
-      className={`glass mx-auto max-w-5xl rounded-3xl px-6 pt-9 pb-5 text-center sm:px-24 sm:pt-12 sm:pb-8 ${className}`}
+      className={`glass mx-auto max-w-5xl rounded-3xl px-6 pt-7 pb-4 text-center sm:px-24 sm:pt-9 sm:pb-6 ${className}`}
     >
       <span aria-hidden className="block h-10 font-display text-8xl font-bold leading-none text-ball">
         “
@@ -77,7 +77,7 @@ export default function TestimonialSlider({
         ))}
       </div>
 
-      <div className="mt-8 flex items-center justify-center gap-3">
+      <div className="mt-6 flex items-center justify-center gap-3">
         <ArrowButton dir="prev" onClick={() => go(-1)} />
         <div className="flex">
           {testimonials.map((_, i) => (

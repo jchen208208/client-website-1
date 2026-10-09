@@ -6,9 +6,20 @@ import img5 from "../../assets/img5.jpeg";
 
 export const site = {
   name: "Hit with Luke",
-  instagram: "https://instagram.com/", // TODO: Luke's handle
+  email: "luke.adrian0826@gmail.com",
+  instagram: "https://www.instagram.com/_lukeadrian/",
+  instagramHandle: "@_lukeadrian",
+  linkedin: "https://www.linkedin.com/in/luke-adrian-990433437/",
+  utr: "https://app.utrsports.net/profiles/4677654",
+  itf: "https://www.itftennis.com/en/players/luke-adrian/800739971/can/jt/s/overview/",
   youtube: "", // TODO
   tiktok: "", // TODO
+};
+
+// Who built the site, credited in small print at the very bottom of the footer
+export const credit = {
+  name: "Jayden Chen",
+  href: "https://www.jaydenchen.dev",
 };
 
 export const navLinks = [
