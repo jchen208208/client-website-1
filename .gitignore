@@ -41,5 +41,4 @@ yarn-error.log*
 next-env.d.ts
 
 # client logo (not committed)
-/assets/tennis-canada-logo.*
 /assets/tennis-bc-logo.*
