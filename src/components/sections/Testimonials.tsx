@@ -1,27 +1,29 @@
-// TODO: real testimonials from Luke's clients
-const testimonials = [
-  { quote: "Client testimonial goes here.", name: "Client name", detail: "Junior player" },
-  { quote: "Client testimonial goes here.", name: "Client name", detail: "Adult competitor" },
-  { quote: "Client testimonial goes here.", name: "Client name", detail: "Parent" },
-];
+import { ballMosaicImage, hashSeed } from "@/components/Mosaic";
+import SectionHeading from "@/components/SectionHeading";
+import TestimonialSlider from "@/components/TestimonialSlider";
+import { testimonials } from "@/lib/site";
 
+// Same light blue mosaic heading as "Hitting Sessions": two lines
+const headingFill = ballMosaicImage(6, 4, hashSeed("client-testimonials"), "#9ad4ff");
+
+// Sits in the run-off past the far baseline, clear of the court lines, so it's centred.
+// Laid out like the "Tennis with Aidan" testimonials: one quote at a time in a slider.
 export default function Testimonials() {
   return (
     <>
-      <h2 className="font-display text-3xl font-bold uppercase leading-none sm:text-5xl">
-        Client Testimonials
-      </h2>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {testimonials.map((t, i) => (
-          <figure key={i} className="glass flex flex-col rounded-3xl p-6">
-            <span aria-hidden className="font-display text-6xl leading-none text-ball">“</span>
-            <blockquote className="mt-2 flex-1 text-xl leading-relaxed">{t.quote}</blockquote>
-            <figcaption className="mt-6 border-t border-white/30 pt-3 text-sm">
-              <span className="font-semibold">{t.name}</span> · {t.detail}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <SectionHeading
+        eyebrow="What Players Say"
+        title={
+          <>
+            Client
+            <br />
+            Testimonials
+          </>
+        }
+        fill={headingFill}
+        className="flex flex-col items-center text-center"
+      />
+      <TestimonialSlider testimonials={testimonials} className="mt-12" />
     </>
   );
 }

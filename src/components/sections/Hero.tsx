@@ -17,7 +17,7 @@ const shoeFade = "linear-gradient(to bottom, black 92%, rgb(0 0 0 / 0.35))";
 // its background removed) so the court shows around him.
 export default function Hero() {
   return (
-    <div className="grid min-h-[calc(100svh-11rem)] grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-[auto_minmax(auto,1fr)] [--hero-size:clamp(2.5rem,7vw,7.5rem)]">
+    <div className="grid min-h-[calc(100svh-11rem)] grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-[auto_minmax(auto,1fr)] [--hero-size:clamp(2.5rem,7vw,9rem)]">
       <div className="flex flex-col justify-center pt-8 lg:pt-12">
         {/* Slanted with the tops leaning left, anchored top-left so it stays on its left edge.
             w-fit keeps the mosaic stretched over the words only, not the full row. */}

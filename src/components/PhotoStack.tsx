@@ -89,7 +89,7 @@ export default function PhotoStack({ photos }: { photos: Photo[] }) {
               </div>
               {/* Caption on the polaroid's deep bottom strip */}
               {photo.src && (
-                <figcaption className="flex flex-1 items-center justify-center text-sm text-neutral-700 sm:text-base">
+                <figcaption className="flex flex-1 items-center justify-center text-center text-sm text-neutral-700 sm:text-base">
                   {photo.label}
                 </figcaption>
               )}
